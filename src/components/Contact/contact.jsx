@@ -1,14 +1,35 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { motion } from "framer-motion";
 
 const Contact = () => {
   const { register, handleSubmit, formState } = useForm();
   const { errors } = formState;
+  const [copied, setCopied] = useState(false);
+  const EMAIL = "ayushdhananjai13@gmail.com";
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch (e) {
+      // Older browsers: fall back to a hidden textarea
+      const t = document.createElement("textarea");
+      t.value = EMAIL;
+      t.setAttribute("readonly", "");
+      t.style.position = "absolute";
+      t.style.left = "-9999px";
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      document.body.removeChild(t);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   const onSubmit = (data) => {
     window.open(
-      `mailto:ayushdj13@gmail.com?subject=${encodeURIComponent(
+      `mailto:${EMAIL}?subject=${encodeURIComponent(
         `${data.name} — ${data.email}`
       )}&body=${encodeURIComponent(data.chat)}`
     );
@@ -28,7 +49,7 @@ const Contact = () => {
           className="text-center mb-12"
         >
           <div className="text-sm font-mono text-accent mb-3">{"// contact"}</div>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+          <h2 className="text-5xl md:text-6xl">
             Let's <span className="text-gradient">connect</span>
           </h2>
           <p className="mt-4 text-zinc-400 max-w-xl mx-auto">
@@ -44,7 +65,6 @@ const Contact = () => {
           className="relative glass rounded-3xl p-8 md:p-12 overflow-hidden"
         >
           <div className="absolute -top-24 -right-24 h-64 w-64 bg-accent/10 blur-3xl rounded-full" />
-          <div className="absolute -bottom-24 -left-24 h-64 w-64 bg-sky-500/10 blur-3xl rounded-full" />
 
           <div className="relative grid md:grid-cols-[1fr_1.2fr] gap-10">
             <div>
@@ -55,9 +75,12 @@ const Contact = () => {
               </p>
 
               <div className="space-y-3">
-                <a
-                  href="mailto:ayushdj13@gmail.com"
-                  className="flex items-center gap-3 text-sm text-zinc-300 hover:text-accent transition-colors"
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  title="Copy to clipboard"
+                  aria-label={copied ? "Email address copied" : "Copy email address ayushdhananjai13@gmail.com"}
+                  className="group flex items-center gap-3 text-sm text-zinc-300 hover:text-accent transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-lg"
                 >
                   <span className="w-9 h-9 grid place-items-center rounded-lg bg-white/5 border border-white/10">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -65,8 +88,21 @@ const Contact = () => {
                       <path d="m22 7-10 5L2 7" />
                     </svg>
                   </span>
-                  ayushdj13@gmail.com
-                </a>
+                  {EMAIL}
+                  <span
+                    aria-live="polite"
+                    className={`inline-flex items-center gap-1 text-xs ${copied ? "text-accent" : "text-zinc-400 group-hover:text-accent"}`}
+                  >
+                    {copied ? (
+                      <>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                        Copied
+                      </>
+                    ) : (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                    )}
+                  </span>
+                </button>
                 <a
                   href="https://www.linkedin.com/in/ayush-dhananjai/"
                   target="_blank"

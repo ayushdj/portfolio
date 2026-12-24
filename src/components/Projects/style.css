@@ -1,6 +1,6 @@
 .rec-dot_active {
-    background-color: #4EE1A0 !important;
-    box-shadow: 0 0 1px 3px #4EE1A0 !important;
+    background-color: #F2C46B !important;
+    box-shadow: 0 0 1px 3px #F2C46B !important;
 }
 .rec-dot:focus,
 .rec-dot:hover {
@@ -13,8 +13,8 @@
 .rec-dot_active:focus,
 
 .rec-dot_active:hover {
-    background-color: #4EE1A0 !important;
-    box-shadow: 0 0 1px 3px #4EE1A0 !important;
+    background-color: #F2C46B !important;
+    box-shadow: 0 0 1px 3px #F2C46B !important;
 }
 
 .rec-arrow {

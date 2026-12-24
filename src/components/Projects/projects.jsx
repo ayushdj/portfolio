@@ -37,7 +37,7 @@ const Projects = () => {
           className="text-center mb-10"
         >
           <div className="text-sm font-mono text-accent mb-3">{"// projects"}</div>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+          <h2 className="text-5xl md:text-6xl">
             Things I've <span className="text-gradient">built</span>
           </h2>
           <p className="mt-4 text-zinc-400 max-w-xl mx-auto">

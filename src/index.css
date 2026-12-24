@@ -1,42 +1,38 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   html {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     scroll-behavior: smooth;
   }
   body {
-    background-color: #0a0a0a;
-    color: #e5e7eb;
+    background-color: #0B1120;
+    color: #E7ECF5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   ::selection {
-    background-color: #4EE1A0;
-    color: #0a0a0a;
+    background-color: #F2C46B;
+    color: #0B1120;
   }
 }
 
 @layer utilities {
+  /* Section headings now read as plain type; the serif carries the voice. */
   .text-gradient {
-    background: linear-gradient(90deg, #4EE1A0 0%, #38bdf8 50%, #a78bfa 100%);
-    background-size: 200% 200%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: gradient 8s linear infinite;
+    color: inherit;
   }
   .glass {
-    background: rgba(17, 17, 20, 0.6);
+    background: rgba(18, 26, 46, 0.55);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.06);
   }
   .glass-strong {
-    background: rgba(10, 10, 10, 0.75);
+    background: rgba(11, 17, 32, 0.78);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -51,14 +47,13 @@
     transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
   }
   .card-hover:hover {
-    transform: translateY(-4px);
-    border-color: rgba(78, 225, 160, 0.4);
-    box-shadow: 0 10px 40px -10px rgba(78, 225, 160, 0.2);
+    border-color: rgba(242, 196, 107, 0.35);
+    box-shadow: 0 10px 40px -10px rgba(242, 196, 107, 0.12);
   }
 }
 
 code {
-  font-family: 'JetBrains Mono', Menlo, monospace;
+  font-family: 'IBM Plex Mono', Menlo, monospace;
 }
 
 /* Custom scrollbar */
@@ -67,12 +62,30 @@ code {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #0B1120;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #26324D;
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #3f3f46;
+}
+
+/* The one moving accent: a small body on a slow orbit around the portrait. */
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.orbit-path {
+  animation: orbit 48s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-path { animation: none; }
+  html { scroll-behavior: auto; }
+}
+h1, h2 {
+  font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }

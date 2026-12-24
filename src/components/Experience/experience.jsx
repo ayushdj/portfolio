@@ -8,15 +8,25 @@ import CohereHealthLogo from "../../single-page-developer-portfolio/starter-code
 
 const experiences = [
   {
-    role: "Applications Developer 2 / Scrum Master",
+    role: "Platform Software Engineer 2",
     company: "Oracle — Health & AI",
     companyUrl: "https://www.oracle.com/health",
-    date: "Jun 2024 — Present",
+    date: "Nov 2026 — Present",
     location: "Burlington, MA",
     logo: OracleLogo,
     logoBg: "#C74634",
     current: true,
-    tags: ["JavaScript", "Node.js", "Java", "MySQL", "Docker", "Kubernetes", "Jenkins"],
+    tags: ["Python", "DSPy", "AI Agents", "Java", "Micronaut", "Oracle SQL"],
+  },
+  {
+    role: "Applications Developer 2 / Scrum Master",
+    company: "Oracle — Health & AI",
+    companyUrl: "https://www.oracle.com/health",
+    date: "Jun 2024 — Nov 2026",
+    location: "Burlington, MA",
+    logo: OracleLogo,
+    logoBg: "#C74634",
+    tags: ["Java", "SQL", "Oracle JET", "Kubernetes", "Jenkins", "Playwright", "MCP", "RAG"],
   },
   {
     role: "Software Engineer I",
@@ -82,11 +92,11 @@ const Timeline = () => {
           className="text-center mb-16"
         >
           <div className="text-sm font-mono text-accent mb-3">{"// career"}</div>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+          <h2 className="text-5xl md:text-6xl">
             Where I've <span className="text-gradient">worked</span>
           </h2>
           <p className="mt-4 text-zinc-400 max-w-xl mx-auto">
-            A timeline of roles spanning full-stack, embedded, and data engineering.
+            From data science and embedded work to full-stack, DevOps, and now AI platform engineering.
           </p>
         </motion.div>
 
@@ -112,7 +122,7 @@ const Timeline = () => {
                     href={exp.companyUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="block w-12 h-12 rounded-full border-2 border-[#0a0a0a] shadow-lg grid place-items-center p-2 hover:scale-110 transition-transform"
+                    className="block w-12 h-12 rounded-full border-2 border-night shadow-lg grid place-items-center p-2 hover:scale-110 transition-transform"
                     style={{ background: exp.logoBg }}
                   >
                     <img src={exp.logo} alt={exp.company} className="w-full h-full object-contain" />
