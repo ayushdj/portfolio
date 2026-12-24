@@ -44,7 +44,7 @@ const Intro = () => {
 
           <div className="mt-10 flex flex-wrap gap-3">
             <a
-              href="https://drive.google.com/file/d/1j3HweggPU8UFAoHvQUQ1kP48PRTqZIEx/view?usp=sharing"
+              href="https://drive.google.com/file/d/1rkhJAELFC7zf2oPCrVGgPiD0Ngmj27N9/view?usp=sharing"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center px-6 py-3 rounded-full bg-accent text-night font-semibold hover:bg-[#F6D28A] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
