@@ -21,10 +21,6 @@ const Intro = () => {
               className="h-14 w-14 rounded-full object-cover ring-1 ring-white/20"
             />
             <div className="text-sm text-dust leading-snug">
-              <div className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_2px_rgba(242,196,107,0.6)]" />
-                Open to new opportunities
-              </div>
               <div>Boston, MA</div>
             </div>
           </div>
