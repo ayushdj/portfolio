@@ -4,7 +4,6 @@ import Intro from './components/Intro/intro';
 import Timeline from './components/Experience/experience';
 import Projects from './components/Projects/projects';
 import Contact from './components/Contact/contact';
-import Footers from './components/Footer/footer';
 import Space from './components/Space/space';
 
 function App() {
@@ -20,7 +19,6 @@ function App() {
           <Projects />
           <Contact />
         </main>
-        <Footers />
       </div>
     </div>
   );
